@@ -15,7 +15,11 @@ Liệt kê đường dẫn các tệp quy ước, phân tích/đặc tả và k�
 ```text
 - pawcare-clinic/AGENTS.md: Quy ước dự án cho AI agent (cổng, môi trường, bảo mật .env, phân lớp, quy tắc tính toán và lệnh kiểm chứng; hệ thống hóa trong phiên Final Audit).
 - pawcare-clinic/docs/spec-and-plan.md: Tài liệu làm rõ yêu cầu Problem 1–4, ma trận trường hợp biên (400/404/409), phạm vi không làm và kế hoạch 5 bước kiểm chứng được (hệ thống hóa trong phiên Final Audit).
-- pawcare-clinic/docs/ai-log.md: Nhật ký quá trình phân tích, thiết kế, triển khai, kiểm thử và rà soát Problem 1, Problem 2, Problem 3, Problem 4 và Final Audit.
+- pawcare-clinic/docs/superpowers/2026-12-17-superpowers-audit.md: Đối chiếu 15 skills của plugin Superpowers và phân tích hiện trạng dự án (bổ sung hồi tố ngày 2026-12-17 do không có bộ 9 template rời).
+- pawcare-clinic/docs/superpowers/specs/2026-12-17-pawcare-clinic-software-spec.md: Software Specification chi tiết (Functional, Business Rules, API, Database, Frontend, NFR).
+- pawcare-clinic/docs/superpowers/plans/2026-12-17-pawcare-clinic-project-plan.md: Project Plan (Overview, Scope, WBS 12 giai đoạn, Dependencies, Risk Management, Status hồi tố).
+- pawcare-clinic/docs/superpowers/2026-12-17-requirement-traceability-matrix.md: Ma trận truy vết 27 Requirement IDs (18 FR + 9 NFR) đối chiếu code, test và bằng chứng.
+- pawcare-clinic/docs/ai-log.md: Nhật ký quá trình phân tích, thiết kế, triển khai, kiểm thử và rà soát Problem 1–4, Final Audit và phiên bổ sung Superpowers (2026-12-17).
 ```
 
 ---
@@ -451,5 +455,5 @@ dist/assets/index-BKbUS4LR.js   159.64 kB │ gzip: 50.39 kB
 ### 7.3. Giới hạn môi trường & Lưu ý trước khi nộp
 - **Tiến trình cũ trên cổng `8080`/`5173`:** Trong môi trường kiểm tra, cổng `8080` (PID `30960`, chạy từ `08:16:33 AM`, chỉ có API kiểu Problem 1) và `5173` (PID `33124`) đang chạy từ phiên trước. Quá trình audit không tự ý tắt tiến trình ngoài phạm vi, nên đã kiểm thử sống trên Backend `18080` + Vite tạm `15173`. Trước khi demo trực tiếp trên `8080`/`5173`, hãy tắt hai tiến trình cũ và chạy lại `gradle bootRun` (`PAWCARE_TODAY=2026-12-20`) cùng `npm run dev`.
 - **Kiểm thử quá hạn trên DB thật:** Tình huống đổi lịch đơn có `checkInDate < TODAY` (`noticeDays < 0` -> `409`) đã được kiểm chứng bằng unit test (`StayServiceTest.rescheduleStay_pastExistingCheckInDate_throwsConflict`), chưa tạo dữ liệu giả quá hạn trong `database/init.sql` khi chạy live HTTP.
-- **Tài liệu quy ước bổ sung ở Final Audit:** `AGENTS.md` và `docs/spec-and-plan.md` được hệ thống hóa ở phiên Final Audit (không gắn mác viết trước khi code).
+- **Tài liệu quy ước bổ sung ở Final Audit & phiên Superpowers:** `AGENTS.md` và `docs/spec-and-plan.md` được hệ thống hóa ở phiên Final Audit (`499d141`); bộ hồ sơ tại `docs/superpowers/` (Audit, Software Spec, Project Plan, Traceability Matrix) được chuẩn hóa hồi tố ngày `2026-12-17` theo plugin Superpowers 15 skills (và đã chạy lại kiểm chứng automated tests `60/60` Backend + `7/7` Frontend + `npm run build` 481ms; cổng `8080`/`5173` hiện đang trống).
 - **Thông tin cá nhân:** Sinh viên điền `Họ và tên`, `Lớp`, `Link repository GitHub` ở đầu `submission.md` trước khi nộp bài.
